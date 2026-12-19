@@ -119,7 +119,7 @@ async function httpCreateListing(req, res){
 
             if(listing.userId !== userId){
             
-                console.warn('** user wasnt authorized **');
+                console.warn('** user not authorized **');
                 
                 return res.status(401).json({ message: 'Unauthorized to change this'})
             }

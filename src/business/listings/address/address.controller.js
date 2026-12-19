@@ -36,11 +36,11 @@ async function httpgetAddressesByCoordinatesRadius(req, res) {
 
         const santiParams = ListingService.santizeParams(req.query);
   
-        const cacheKey = AddressDal.buildAddressCoorCacheKey({ lat, long, radius, santiParams });
+        // const cacheKey = AddressDal.buildAddressCoorCacheKey({ lat, long, radius, santiParams });
 
-        const cacheData = RedisCacheService.isConnected ? await RedisCacheService.get(cacheKey) : null;
+        // const cacheData = RedisCacheService.isConnected ? await RedisCacheService.get(cacheKey) : null;
         
-        if(cacheData && cacheData !== null) return res.status(200).json(cacheData);
+        // if(cacheData && cacheData !== null) return res.status(200).json(cacheData);
         
         const results = await AddressRepository.getAddressByCoordinatesRadius(lat, long, radius, santiParams);
   
@@ -50,10 +50,10 @@ async function httpgetAddressesByCoordinatesRadius(req, res) {
    
         const dal = AddressDal.fromDto(x);
         
-        if(RedisCacheService.isConnected){
+        // if(RedisCacheService.isConnected){
 
-            await RedisCacheService.set(cacheKey, dal, { EX: 15 * 60 })
-        }
+        //     await RedisCacheService.set(cacheKey, dal, { EX: 15 * 60 })
+        // }
 
         return res.status(200).json(dal);
 
