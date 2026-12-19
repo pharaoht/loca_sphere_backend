@@ -44,6 +44,15 @@ async function httpPatchUserDetails(req, res, next){
         const userId = req.user.id;
         const body = req.body;
 
+        const isValidBody = UserService.userProfileUpdateValidation(body);
+
+        if(!isValidBody.success){
+
+            console.error('invalid JSON body on user update');
+
+            return errorResponse(res, 'invalid object', 400);
+        }
+
         const didUserUpdate = await UserRepository.repoUpdateUserDetails(userId, body);
 
         if(!didUserUpdate){
