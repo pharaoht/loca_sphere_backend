@@ -22,7 +22,7 @@ class UserModel extends Model {
             ID: 'id',
             GOOGLE_ID: 'googleId',
             GIVEN_NAME: 'givenName',
-            SURNAME: 'surName ',
+            SURNAME: 'surName',
             SECOND_SURNAME: 'secondSurName',
             EMAIL: 'email',
             PFP: 'pfp',
